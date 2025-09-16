@@ -110,8 +110,8 @@ macro(az_vcpkg_export targetName macroNamePart dllImportExportHeaderPath)
         INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} # headers
     )
 
-  # If building a Windows DLL, patch the dll_import_export.hpp
-  if(WIN32 AND BUILD_SHARED_LIBS)
+  # If building a shared library (Windows DLL or macOS dylib), patch the dll_import_export.hpp
+  if(BUILD_SHARED_LIBS AND (WIN32 OR APPLE))
     add_compile_definitions(AZ_${macroNamePart}_BEING_BUILT)
     target_compile_definitions(${targetName} PUBLIC AZ_${macroNamePart}_DLL)
 

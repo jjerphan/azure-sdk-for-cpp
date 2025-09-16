@@ -29,7 +29,10 @@
 #else // !defined(AZ_STORAGE_BLOBS_BEING_BUILT)
 #define AZ_STORAGE_BLOBS_DLLEXPORT __declspec(dllimport)
 #endif // AZ_STORAGE_BLOBS_BEING_BUILT
-#else // !defined(_MSC_VER)
+#elif defined(__APPLE__)
+// On macOS, use visibility attributes for shared libraries
+#define AZ_STORAGE_BLOBS_DLLEXPORT __attribute__((visibility("default")))
+#else // !defined(_MSC_VER) && !defined(__APPLE__)
 #define AZ_STORAGE_BLOBS_DLLEXPORT
 #endif // _MSC_VER
 #else // !AZ_STORAGE_BLOBS_BUILT_AS_DLL

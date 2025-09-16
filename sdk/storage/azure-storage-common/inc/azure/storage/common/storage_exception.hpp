@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "azure/storage/common/dll_import_export.hpp"
 #include <azure/core/exception.hpp>
 #include <azure/core/http/http.hpp>
 
@@ -16,7 +17,7 @@ namespace Azure { namespace Storage {
   /**
    * @brief An exception thrown when storage service request fails.
    */
-  struct StorageException final : public Azure::Core::RequestFailedException
+  struct AZ_STORAGE_COMMON_DLLEXPORT StorageException final : public Azure::Core::RequestFailedException
   {
     /**
      * @brief Constructs a #StorageException with a message.

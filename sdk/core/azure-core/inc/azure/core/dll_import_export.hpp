@@ -86,7 +86,10 @@
 #else // !defined(AZ_CORE_BEING_BUILT)
 #define AZ_CORE_DLLEXPORT __declspec(dllimport)
 #endif // AZ_CORE_BEING_BUILT
-#else // !defined(_MSC_VER)
+#elif defined(__APPLE__)
+// On macOS, use visibility attributes for shared libraries
+#define AZ_CORE_DLLEXPORT __attribute__((visibility("default")))
+#else // !defined(_MSC_VER) && !defined(__APPLE__)
 #define AZ_CORE_DLLEXPORT
 #endif // _MSC_VER
 #else // !AZ_CORE_BUILT_AS_DLL

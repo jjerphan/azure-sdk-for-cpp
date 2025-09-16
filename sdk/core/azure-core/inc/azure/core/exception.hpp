@@ -54,7 +54,7 @@ namespace Azure { namespace Core {
    *
    * \endcode
    */
-  class RequestFailedException : public std::runtime_error {
+  class AZ_CORE_DLLEXPORT RequestFailedException : public std::runtime_error {
   public:
     /**
      * @brief The entire HTTP raw response.
