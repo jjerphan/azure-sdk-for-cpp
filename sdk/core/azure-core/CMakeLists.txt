@@ -16,12 +16,14 @@ set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
 # Set symbol visibility for macOS to ensure exception symbols are properly exported
 if(APPLE)
-  set(CMAKE_CXX_VISIBILITY_PRESET default)
+  set(CMAKE_CXX_VISIBILITY_PRESET hidden)
   set(CMAKE_VISIBILITY_INLINES_HIDDEN OFF)
   # Ensure exception symbols are exported for RTTI to work across shared library boundaries
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fvisibility=default")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fvisibility=hidden")
   # Additional flags to ensure proper symbol export
   set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-undefined,dynamic_lookup")
+  # Force export of all symbols to ensure RTTI works correctly
+  set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-export_dynamic")
 endif()
 
 include(AzureVersion)
